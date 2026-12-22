@@ -93,3 +93,8 @@ test('formatCoords formats southern and western coordinates', () => {
 test('formatCoords treats the equator and prime meridian as north and east', () => {
   assert.equal(formatCoords(0, 0), '0.000°N, 0.000°E')
 })
+
+
+test('timeAgo labels future timestamps as just now', () => {
+  assert.equal(timeAgo(new Date(Date.now() + 3_600_000).toISOString()), 'just now')
+})
