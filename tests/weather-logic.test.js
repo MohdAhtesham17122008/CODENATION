@@ -1,0 +1,32 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { describeWeatherCode, windDirection, assessConditions, OPS_LIMITS, WEATHER_SOURCE } from '../src/services/weatherService.js'
+
+test('weather codes have readable labels and unknown values remain visible', () => {
+  assert.equal(describeWeatherCode(0), 'Clear sky')
+  assert.equal(describeWeatherCode(95), 'Thunderstorm')
+  assert.equal(describeWeatherCode(999), 'Code 999')
+  assert.equal(describeWeatherCode(null), '—')
+})
+
+test('wind direction rounds to the nearest compass point', () => {
+  assert.equal(windDirection(0), 'N')
+  assert.equal(windDirection(90), 'E')
+  assert.equal(windDirection(225), 'SW')
+  assert.equal(windDirection(360), 'N')
+  assert.equal(windDirection(null), '—')
+})
+
+test('operations assessment applies grounded, hazardous and marginal thresholds', () => {
+  assert.equal(assessConditions({ windGusts: OPS_LIMITS.GROUNDED.gusts }).key, 'GROUNDED')
+  assert.equal(assessConditions({ windGusts: OPS_LIMITS.HAZARDOUS.gusts }).key, 'HAZARDOUS')
+  assert.equal(assessConditions({ windGusts: OPS_LIMITS.MARGINAL.gusts }).key, 'MARGINAL')
+  assert.equal(assessConditions({ windGusts: 10, windChill: 0 }).key, 'CLEAR')
+})
+
+test('missing readings and low-visibility weather are not reported as clear', () => {
+  assert.equal(assessConditions({}).key, 'UNKNOWN')
+  assert.equal(assessConditions({ windGusts: 10, windChill: 0, code: 45 }).key, 'MARGINAL')
+  assert.equal(WEATHER_SOURCE.LIVE, 'LIVE')
+  assert.equal(WEATHER_SOURCE.FALLBACK, 'FALLBACK')
+})
