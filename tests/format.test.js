@@ -127,3 +127,10 @@ test('formatNumber and formatQuantity handle zero and numeric strings', () => {
   assert.equal(formatNumber('1250'), '1,250')
   assert.equal(formatQuantity(0, 'kg'), '0 kg')
 })
+
+
+test('clampPercent bounds finite numeric values', () => {
+  assert.equal(clampPercent(-10), 0)
+  assert.equal(clampPercent(150), 100)
+  assert.equal(clampPercent('42'), 42)
+})
