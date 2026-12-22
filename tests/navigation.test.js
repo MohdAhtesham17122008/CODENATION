@@ -27,3 +27,7 @@ test('navigation metadata includes readable titles, blurbs and icons', () => {
     assert.ok(item.icon)
   }
 })
+
+test('navigation groups contain no duplicate names', () => {
+  assert.equal(new Set(NAV_GROUPS).size, NAV_GROUPS.length)
+})
