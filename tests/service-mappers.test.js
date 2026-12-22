@@ -87,3 +87,9 @@ test('service mappers preserve explicit null values for known database columns',
   assert.deepEqual(emergencyToRow({ resolved_at: null }), { resolved_at: null })
   assert.deepEqual(personnelToRow({ latitude: null }), { latitude: null })
 })
+
+
+test('service mappers omit undefined fields rather than writing them', () => {
+  assert.deepEqual(expeditionToRow({ id: 'EXP-2', name: undefined }), { id: 'EXP-2' })
+  assert.deepEqual(inventoryToRow({ quantity: undefined, unit: 'kg' }), { unit: 'kg' })
+})
