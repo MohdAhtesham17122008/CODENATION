@@ -80,3 +80,10 @@ test('all service mappers return an empty row for null or non-object input', () 
     assert.deepEqual(mapper(['not', 'a', 'record']), {})
   }
 })
+
+
+test('service mappers preserve explicit null values for known database columns', () => {
+  assert.deepEqual(cargoToRow({ delay_reason: null }), { delay_reason: null })
+  assert.deepEqual(emergencyToRow({ resolved_at: null }), { resolved_at: null })
+  assert.deepEqual(personnelToRow({ latitude: null }), { latitude: null })
+})
