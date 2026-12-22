@@ -18,3 +18,12 @@ test('findNavItem returns a matching item and safely falls back to dashboard', (
   assert.equal(findNavItem('cargo').title, 'Cargo Tracking')
   assert.equal(findNavItem('unknown').id, 'dashboard')
 })
+
+
+test('navigation metadata includes readable titles, blurbs and icons', () => {
+  for (const item of NAV_ITEMS) {
+    assert.ok(item.title.trim())
+    assert.ok(item.blurb.trim())
+    assert.ok(item.icon)
+  }
+})
