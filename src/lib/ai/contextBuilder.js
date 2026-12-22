@@ -23,19 +23,20 @@ function tokenize(text = '') {
  * Builds the customized context payload for the LLM request
  */
 export function buildAIContext(query, data) {
-  if (!data) return {}
+  if (!data || typeof data !== 'object') return {}
 
+  const asArray = (value) => (Array.isArray(value) ? value : [])
   const {
-    locations = [],
-    expeditions = [],
-    personnel = [],
-    cargo = [],
-    inventory = [],
-    emergencies = [],
     stats = {},
   } = data
-
-  const q = tokenize(query)
+  const locations = asArray(data.locations)
+  const expeditions = asArray(data.expeditions)
+  const personnel = asArray(data.personnel)
+  const cargo = asArray(data.cargo)
+  const inventory = asArray(data.inventory)
+  const emergencies = asArray(data.emergencies)
+  const safeQuery = typeof query === 'string' ? query : ''
+  const q = tokenize(safeQuery)
 
   // 1. Check for specific Device / Personnel IDs (P-001 to P-099)
   const deviceIdMatches = query.match(/P-\d{2,3}/gi) || []
@@ -44,7 +45,7 @@ export function buildAIContext(query, data) {
   if (deviceIdMatches.length > 0) {
     deviceIdMatches.forEach((rawId) => {
       const idUpper = rawId.toUpperCase()
-      const found = personnel.find((p) => p.id.toUpperCase() === idUpper)
+      const found = personnel.find((p) => String(p?.id || '').toUpperCase() === idUpper)
       if (found) specificPersonnel.push(found)
     })
   }
@@ -52,7 +53,7 @@ export function buildAIContext(query, data) {
   // Also check for personnel by name
   if (specificPersonnel.length === 0) {
     personnel.forEach((p) => {
-      if (q.includes(p.name.toLowerCase())) {
+      if (p?.name && q.includes(String(p.name).toLowerCase())) {
         specificPersonnel.push(p)
       }
     })
@@ -61,7 +62,7 @@ export function buildAIContext(query, data) {
   // 2. Check for Location mentions
   const mentionedLocations = []
   locations.forEach((loc) => {
-    if (q.includes(loc.name.toLowerCase()) || q.includes(loc.id.toLowerCase())) {
+    if (loc && (q.includes(String(loc.name || '').toLowerCase()) || q.includes(String(loc.id || '').toLowerCase()))) {
       mentionedLocations.push(loc)
     }
   })
