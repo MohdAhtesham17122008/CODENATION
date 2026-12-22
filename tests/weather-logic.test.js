@@ -57,3 +57,8 @@ test('assessConditions marks the hazardous wind chill boundary', () => {
 test('describeWeatherCode recognizes snow grains', () => {
   assert.equal(describeWeatherCode(77), 'Snow grains')
 })
+
+
+test('windDirection wraps a full 360 degree rotation to north', () => {
+  assert.equal(windDirection(360), 'N')
+})
