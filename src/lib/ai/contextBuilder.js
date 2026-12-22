@@ -39,7 +39,7 @@ export function buildAIContext(query, data) {
   const q = tokenize(safeQuery)
 
   // 1. Check for specific Device / Personnel IDs (P-001 to P-099)
-  const deviceIdMatches = query.match(/P-\d{2,3}/gi) || []
+  const deviceIdMatches = safeQuery.match(/P-\d{2,3}/gi) || []
   const specificPersonnel = []
 
   if (deviceIdMatches.length > 0) {
