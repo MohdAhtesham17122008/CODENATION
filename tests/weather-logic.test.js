@@ -72,3 +72,7 @@ test('weather assessment prioritizes the strongest operational restriction', () 
 test('weather condition assessment treats invalid measurements as unknown', () => {
   assert.equal(assessConditions({ windGusts: 'unknown', windChill: 'unknown' }).key, 'UNKNOWN')
 })
+
+test('weather descriptions retain a readable fallback for unrecognized codes', () => {
+  assert.match(describeWeatherCode(12345), /12345/)
+})
