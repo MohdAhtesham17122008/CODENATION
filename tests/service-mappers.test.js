@@ -25,3 +25,32 @@ test('personnel mapper retains coordinate and status fields', () => {
 test('emergency mapper retains response timestamps and drops unrecognized keys', () => {
   assert.deepEqual(emergencyToRow({ id: 'E-1', acknowledged_at: '2026-01-01T00:00:00Z', resolved_at: null, ignored: true }), { id: 'E-1', acknowledged_at: '2026-01-01T00:00:00Z', resolved_at: null })
 })
+
+
+test('AI context builder returns an empty object for missing data', async () => {
+  const { buildAIContext } = await import('../src/lib/ai/contextBuilder.js')
+  assert.deepEqual(buildAIContext('show personnel', null), {})
+})
+
+test('AI context builder tolerates missing query and null collection values', async () => {
+  const { buildAIContext } = await import('../src/lib/ai/contextBuilder.js')
+  const context = buildAIContext(undefined, {
+    locations: null,
+    expeditions: null,
+    personnel: null,
+    cargo: null,
+    inventory: null,
+    emergencies: null,
+  })
+  assert.ok(context.expedition_overview)
+  assert.equal(context.all_devices_roster, undefined)
+})
+
+test('AI context builder ignores malformed personnel entries during ID lookup', async () => {
+  const { buildAIContext } = await import('../src/lib/ai/contextBuilder.js')
+  const context = buildAIContext('show P-001', {
+    personnel: [null, {}, { id: 'P-001', name: 'Test Operator', status: 'ACTIVE' }],
+  })
+  assert.equal(context.queried_devices.length, 1)
+  assert.equal(context.queried_devices[0].device_id, 'P-001')
+})
