@@ -29,12 +29,12 @@ export function buildAIContext(query, data) {
   const {
     stats = {},
   } = data
-  const locations = asArray(data.locations)
-  const expeditions = asArray(data.expeditions)
-  const personnel = asArray(data.personnel)
-  const cargo = asArray(data.cargo)
-  const inventory = asArray(data.inventory)
-  const emergencies = asArray(data.emergencies)
+  const locations = asArray(data.locations).filter((item) => item && typeof item === 'object')
+  const expeditions = asArray(data.expeditions).filter((item) => item && typeof item === 'object')
+  const personnel = asArray(data.personnel).filter((item) => item && typeof item === 'object')
+  const cargo = asArray(data.cargo).filter((item) => item && typeof item === 'object')
+  const inventory = asArray(data.inventory).filter((item) => item && typeof item === 'object')
+  const emergencies = asArray(data.emergencies).filter((item) => item && typeof item === 'object')
   const safeQuery = typeof query === 'string' ? query : ''
   const q = tokenize(safeQuery)
 
