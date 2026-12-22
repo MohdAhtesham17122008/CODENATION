@@ -36,3 +36,7 @@ test('role permission flags match the intended responsibility boundaries', () =>
   assert.equal(ROLES.SCIENTIST.canManage, false)
   assert.equal(ROLES.SCIENTIST.canRespond, false)
 })
+
+test('operator name validation accepts supported punctuation', () => {
+  assert.deepEqual(checkOperatorName("  O'Neil-Smith.  "), { name: "O'Neil-Smith." })
+})
