@@ -68,3 +68,7 @@ test('weather assessment prioritizes the strongest operational restriction', () 
   assert.equal(assessConditions({ windGusts: OPS_LIMITS.GROUNDED.gusts, windChill: -5 }).key, 'GROUNDED')
   assert.equal(assessConditions({ windGusts: 0, windChill: OPS_LIMITS.MARGINAL.windChill }).key, 'MARGINAL')
 })
+
+test('weather condition assessment treats invalid measurements as unknown', () => {
+  assert.equal(assessConditions({ windGusts: 'unknown', windChill: 'unknown' }).key, 'UNKNOWN')
+})
