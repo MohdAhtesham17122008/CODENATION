@@ -28,7 +28,9 @@ export function formatDate(iso) {
 
 /** "14:30:02 UTC" — used by the sidebar clock. */
 export function formatUtcClock(date = new Date()) {
-  return `${date.toISOString().slice(11, 19)} UTC`
+  const value = date instanceof Date ? date : new Date(date)
+  if (Number.isNaN(value.getTime())) return '—'
+  return `${value.toISOString().slice(11, 19)} UTC`
 }
 
 /**
@@ -59,9 +61,14 @@ export function timeAgo(iso) {
  */
 export function formatCoords(lat, lng, decimals = 3) {
   if (lat == null || lng == null) return '—'
-  const latHem = lat >= 0 ? 'N' : 'S'
-  const lngHem = lng >= 0 ? 'E' : 'W'
-  return `${Math.abs(lat).toFixed(decimals)}°${latHem}, ${Math.abs(lng).toFixed(decimals)}°${lngHem}`
+  const latitude = Number(lat)
+  const longitude = Number(lng)
+  const precision = Number.isInteger(decimals) && decimals >= 0 && decimals <= 10 ? decimals : 3
+  if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return '—'
+  if (Math.abs(latitude) > 90 || Math.abs(longitude) > 180) return '—'
+  const latHem = latitude >= 0 ? 'N' : 'S'
+  const lngHem = longitude >= 0 ? 'E' : 'W'
+  return `${Math.abs(latitude).toFixed(precision)}°${latHem}, ${Math.abs(longitude).toFixed(precision)}°${lngHem}`
 }
 
 /** "1,240" — thousands separators so big numbers stay readable. */
