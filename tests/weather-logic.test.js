@@ -47,3 +47,8 @@ test('windDirection returns a dash for non-numeric input', () => {
 test('assessConditions grounds a site at the wind chill limit', () => {
   assert.equal(assessConditions({ windGusts: 0, windChill: OPS_LIMITS.GROUNDED.windChill }).key, 'GROUNDED')
 })
+
+
+test('assessConditions marks the hazardous wind chill boundary', () => {
+  assert.equal(assessConditions({ windGusts: 0, windChill: OPS_LIMITS.HAZARDOUS.windChill }).key, 'HAZARDOUS')
+})
