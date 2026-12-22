@@ -78,3 +78,8 @@ test('clampPercent safely bounds infinite values', () => {
 test('nextId ignores identifiers without a numeric suffix', () => {
   assert.equal(nextId([{ id: 'CARGO' }, { id: 'C-004' }, { id: 'TEMP-X' }], 'C'), 'C-005')
 })
+
+
+test('nextId does not truncate a suffix larger than the pad width', () => {
+  assert.equal(nextId([{ id: 'ITEM-999' }], 'ITEM'), 'ITEM-1000')
+})
