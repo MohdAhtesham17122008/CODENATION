@@ -62,3 +62,9 @@ test('describeWeatherCode recognizes snow grains', () => {
 test('windDirection wraps a full 360 degree rotation to north', () => {
   assert.equal(windDirection(360), 'N')
 })
+
+
+test('weather assessment prioritizes the strongest operational restriction', () => {
+  assert.equal(assessConditions({ windGusts: OPS_LIMITS.GROUNDED.gusts, windChill: -5 }).key, 'GROUNDED')
+  assert.equal(assessConditions({ windGusts: 0, windChill: OPS_LIMITS.MARGINAL.windChill }).key, 'MARGINAL')
+})
