@@ -37,3 +37,8 @@ test('windDirection maps representative compass sectors', () => {
   assert.equal(windDirection(180), 'S')
   assert.equal(windDirection(270), 'W')
 })
+
+
+test('windDirection returns a dash for non-numeric input', () => {
+  assert.equal(windDirection('north'), '—')
+})
