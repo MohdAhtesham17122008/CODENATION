@@ -101,3 +101,9 @@ test('service mappers do not mutate the caller record', () => {
   cargoToRow(source)
   assert.deepEqual(source, before)
 })
+
+test('cargo mapper preserves all declared operational fields', () => {
+  const row = cargoToRow({ id: 'C-9', item_name: 'Rations', category: 'Food', quantity: 12, unit: 'box', location: 'Maitri', destination: 'Bharati', status: 'IN_TRANSIT', priority: 'HIGH', expedition_id: 'EXP-1', weight_kg: 20, delay_reason: null, created_at: '2026-01-01' })
+  assert.equal(Object.keys(row).length, 13)
+  assert.equal(row.delay_reason, null)
+})
