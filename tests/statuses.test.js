@@ -79,3 +79,8 @@ test('stockStatus treats a missing quantity as out of stock', () => {
 test('stockStatus treats exact minimum quantity as low stock', () => {
   assert.equal(stockStatus({ quantity: 10, minimum_quantity: 10 }), 'LOW_STOCK')
 })
+
+
+test('isLowStock returns false above the threshold', () => {
+  assert.equal(isLowStock({ quantity: 11, minimum_quantity: 10 }), false)
+})
