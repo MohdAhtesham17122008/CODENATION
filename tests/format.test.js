@@ -57,3 +57,8 @@ test('timeAgo handles missing and invalid timestamps', () => {
 test('formatQuantity keeps a real zero visible', () => {
   assert.equal(formatQuantity(0, 'kg'), '0 kg')
 })
+
+
+test('formatQuantity accepts numeric strings', () => {
+  assert.equal(formatQuantity('25', 'boxes'), '25 boxes')
+})
