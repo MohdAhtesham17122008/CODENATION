@@ -71,3 +71,12 @@ test('AI context builder skips null records in operational collections', async (
   assert.equal(context.expeditions.length, 1)
   assert.equal(context.expedition_stations_and_sites.length, 1)
 })
+
+
+test('all service mappers return an empty row for null or non-object input', () => {
+  for (const mapper of [expeditionToRow, cargoToRow, inventoryToRow, personnelToRow, emergencyToRow]) {
+    assert.deepEqual(mapper(null), {})
+    assert.deepEqual(mapper('invalid'), {})
+    assert.deepEqual(mapper(['not', 'a', 'record']), {})
+  }
+})
