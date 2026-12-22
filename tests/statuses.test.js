@@ -54,3 +54,8 @@ test('statusLabel handles unknown keys without a configured map entry', () => {
 test('statusLabel returns a dash for nullish keys', () => {
   assert.equal(statusLabel(CARGO_STATUS, null), '—')
 })
+
+
+test('statusTone uses muted for an empty status map', () => {
+  assert.equal(statusTone({}, 'ANY'), 'muted')
+})
