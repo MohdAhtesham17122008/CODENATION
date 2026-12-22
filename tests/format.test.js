@@ -67,3 +67,9 @@ test('formatQuantity accepts numeric strings', () => {
 test('clampPercent accepts numeric strings', () => {
   assert.equal(clampPercent('72'), 72)
 })
+
+
+test('clampPercent safely bounds infinite values', () => {
+  assert.equal(clampPercent(Infinity), 100)
+  assert.equal(clampPercent(-Infinity), 0)
+})
