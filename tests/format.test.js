@@ -88,3 +88,8 @@ test('nextId does not truncate a suffix larger than the pad width', () => {
 test('formatCoords formats southern and western coordinates', () => {
   assert.equal(formatCoords(-12.5, -45.25, 2), '12.50°S, 45.25°W')
 })
+
+
+test('formatCoords treats the equator and prime meridian as north and east', () => {
+  assert.equal(formatCoords(0, 0), '0.000°N, 0.000°E')
+})
