@@ -120,3 +120,10 @@ test('formatDate and formatDateTime safely reject invalid dates', () => {
   assert.equal(formatDateTime('invalid'), '—')
   assert.equal(formatDate(''), '—')
 })
+
+
+test('formatNumber and formatQuantity handle zero and numeric strings', () => {
+  assert.equal(formatNumber(0), '0')
+  assert.equal(formatNumber('1250'), '1,250')
+  assert.equal(formatQuantity(0, 'kg'), '0 kg')
+})
