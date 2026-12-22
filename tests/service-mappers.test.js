@@ -93,3 +93,11 @@ test('service mappers omit undefined fields rather than writing them', () => {
   assert.deepEqual(expeditionToRow({ id: 'EXP-2', name: undefined }), { id: 'EXP-2' })
   assert.deepEqual(inventoryToRow({ quantity: undefined, unit: 'kg' }), { unit: 'kg' })
 })
+
+
+test('service mappers do not mutate the caller record', () => {
+  const source = { id: 'C-2', item_name: 'Fuel', uiOnly: true }
+  const before = { ...source }
+  cargoToRow(source)
+  assert.deepEqual(source, before)
+})
