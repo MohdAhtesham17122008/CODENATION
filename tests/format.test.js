@@ -139,3 +139,7 @@ test('clampPercent bounds finite numeric values', () => {
 test('nextId ignores identifiers without numeric suffixes', () => {
   assert.equal(nextId([{ id: 'cargo' }, { id: 'C-004' }], 'C'), 'C-005')
 })
+
+test('formatCoords supports zero latitude and longitude', () => {
+  assert.equal(formatCoords(0, 0), '0.000°N, 0.000°E')
+})
