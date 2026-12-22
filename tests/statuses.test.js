@@ -69,3 +69,8 @@ test('stockStatus returns available when quantity is above minimum', () => {
 test('stockStatus accepts numeric database values', () => {
   assert.equal(stockStatus({ quantity: '3', minimum_quantity: '5' }), 'LOW_STOCK')
 })
+
+
+test('stockStatus treats a missing quantity as out of stock', () => {
+  assert.equal(stockStatus({ minimum_quantity: 2 }), 'OUT_OF_STOCK')
+})
