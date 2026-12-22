@@ -50,6 +50,7 @@ const COLUMNS = [
 
 /** Keep only the columns the table has. See point 2 above. */
 export function toRow(record) {
+  if (!record || typeof record !== 'object' || Array.isArray(record)) return {}
   const row = {}
   for (const column of COLUMNS) {
     if (record[column] !== undefined) row[column] = record[column]
