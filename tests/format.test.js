@@ -52,3 +52,8 @@ test('timeAgo handles missing and invalid timestamps', () => {
   assert.equal(timeAgo('invalid'), '—')
   assert.equal(timeAgo(new Date(Date.now() + 60_000).toISOString()), 'just now')
 })
+
+
+test('formatQuantity keeps a real zero visible', () => {
+  assert.equal(formatQuantity(0, 'kg'), '0 kg')
+})
