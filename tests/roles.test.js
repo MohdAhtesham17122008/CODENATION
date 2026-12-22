@@ -24,3 +24,15 @@ test('operator name validation rejects empty, too short, too long and unsafe inp
   assert.ok(checkOperatorName('A'.repeat(41)).error)
   assert.ok(checkOperatorName('<script>').error)
 })
+
+
+test('role permission flags match the intended responsibility boundaries', () => {
+  assert.equal(ROLES.ADMIN.canManage, true)
+  assert.equal(ROLES.ADMIN.canRespond, true)
+  assert.equal(ROLES.COMMANDER.canManage, true)
+  assert.equal(ROLES.COMMANDER.canRespond, true)
+  assert.equal(ROLES.LOGISTICS.canManage, true)
+  assert.equal(ROLES.LOGISTICS.canRespond, false)
+  assert.equal(ROLES.SCIENTIST.canManage, false)
+  assert.equal(ROLES.SCIENTIST.canRespond, false)
+})
