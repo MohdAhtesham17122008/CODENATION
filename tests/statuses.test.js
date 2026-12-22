@@ -84,3 +84,8 @@ test('stockStatus treats exact minimum quantity as low stock', () => {
 test('isLowStock returns false above the threshold', () => {
   assert.equal(isLowStock({ quantity: 11, minimum_quantity: 10 }), false)
 })
+
+
+test('optionsFrom creates one option per configured status', () => {
+  assert.equal(optionsFrom(CARGO_STATUS).length, Object.keys(CARGO_STATUS).length)
+})
