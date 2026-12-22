@@ -134,3 +134,8 @@ test('clampPercent bounds finite numeric values', () => {
   assert.equal(clampPercent(150), 100)
   assert.equal(clampPercent('42'), 42)
 })
+
+
+test('nextId ignores identifiers without numeric suffixes', () => {
+  assert.equal(nextId([{ id: 'cargo' }, { id: 'C-004' }], 'C'), 'C-005')
+})
