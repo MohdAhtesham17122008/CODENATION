@@ -44,3 +44,8 @@ test('optionsFrom returns select-friendly values in map order', () => {
     { value: 'LOADED', label: 'Loaded' },
   ])
 })
+
+
+test('statusLabel handles unknown keys without a configured map entry', () => {
+  assert.equal(statusLabel({}, 'AWAITING_REVIEW'), 'Awaiting Review')
+})
