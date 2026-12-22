@@ -49,3 +49,8 @@ test('optionsFrom returns select-friendly values in map order', () => {
 test('statusLabel handles unknown keys without a configured map entry', () => {
   assert.equal(statusLabel({}, 'AWAITING_REVIEW'), 'Awaiting Review')
 })
+
+
+test('statusLabel returns a dash for nullish keys', () => {
+  assert.equal(statusLabel(CARGO_STATUS, null), '—')
+})
