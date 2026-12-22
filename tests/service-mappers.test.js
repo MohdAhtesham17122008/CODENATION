@@ -107,3 +107,10 @@ test('cargo mapper preserves all declared operational fields', () => {
   assert.equal(Object.keys(row).length, 13)
   assert.equal(row.delay_reason, null)
 })
+
+test('emergency mapper preserves response lifecycle fields', () => {
+  const row = emergencyToRow({ id: 'E-9', status: 'ACKNOWLEDGED', reported_at: 'a', acknowledged_at: 'b', resolved_at: null, response_note: 'Team dispatched' })
+  assert.equal(row.acknowledged_at, 'b')
+  assert.equal(row.resolved_at, null)
+  assert.equal(row.response_note, 'Team dispatched')
+})
