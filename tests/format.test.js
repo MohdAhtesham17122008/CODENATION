@@ -83,3 +83,8 @@ test('nextId ignores identifiers without a numeric suffix', () => {
 test('nextId does not truncate a suffix larger than the pad width', () => {
   assert.equal(nextId([{ id: 'ITEM-999' }], 'ITEM'), 'ITEM-1000')
 })
+
+
+test('formatCoords formats southern and western coordinates', () => {
+  assert.equal(formatCoords(-12.5, -45.25, 2), '12.50°S, 45.25°W')
+})
