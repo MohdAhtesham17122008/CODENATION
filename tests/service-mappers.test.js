@@ -54,3 +54,20 @@ test('AI context builder ignores malformed personnel entries during ID lookup', 
   assert.equal(context.queried_devices.length, 1)
   assert.equal(context.queried_devices[0].device_id, 'P-001')
 })
+
+
+test('AI context builder skips null records in operational collections', async () => {
+  const { buildAIContext } = await import('../src/lib/ai/contextBuilder.js')
+  const context = buildAIContext('show emergencies cargo inventory expedition stations', {
+    locations: [null, { id: 'L-1', name: 'Maitri', latitude: -70, longitude: 11 }],
+    expeditions: [null, { id: 'EXP-1', name: 'South' }],
+    emergencies: [null, { id: 'E-1', status: 'ACTIVE', latitude: -70, longitude: 11 }],
+    cargo: [null, { id: 'C-1', status: 'DELAYED', priority: 'HIGH' }],
+    inventory: [null, { id: 'I-1', quantity: 1, minimum_quantity: 2 }],
+  })
+  assert.equal(context.active_and_open_emergencies.length, 1)
+  assert.equal(context.cargo_critical_and_delayed.length, 1)
+  assert.equal(context.low_or_out_of_stock_inventory.length, 1)
+  assert.equal(context.expeditions.length, 1)
+  assert.equal(context.expedition_stations_and_sites.length, 1)
+})
