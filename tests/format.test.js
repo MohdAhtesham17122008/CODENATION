@@ -113,3 +113,10 @@ test('formatUtcClock safely handles invalid date inputs', async () => {
   assert.equal(formatUtcClock(new Date('invalid')), '—')
   assert.match(formatUtcClock(new Date('2026-01-01T12:34:56Z')), /12:34:56 UTC/)
 })
+
+
+test('formatDate and formatDateTime safely reject invalid dates', () => {
+  assert.equal(formatDate('invalid'), '—')
+  assert.equal(formatDateTime('invalid'), '—')
+  assert.equal(formatDate(''), '—')
+})
