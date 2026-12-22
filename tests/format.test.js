@@ -1,0 +1,54 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+
+import {
+  formatDate,
+  formatDateTime,
+  formatNumber,
+  formatQuantity,
+  clampPercent,
+  nextId,
+  formatCoords,
+  timeAgo,
+} from '../src/lib/format.js'
+
+test('formatDate and formatDateTime handle missing and invalid input', () => {
+  assert.equal(formatDate(null), '—')
+  assert.equal(formatDate('not-a-date'), '—')
+  assert.equal(formatDateTime('not-a-date'), '—')
+  assert.notEqual(formatDate('2026-01-15T00:00:00.000Z'), '—')
+})
+
+test('formatNumber and formatQuantity preserve safe empty states', () => {
+  assert.equal(formatNumber(null), '—')
+  assert.equal(formatNumber('bad'), '—')
+  assert.equal(formatNumber(1200), Number(1200).toLocaleString())
+  assert.equal(formatQuantity(null, 'kg'), '—')
+  assert.equal(formatQuantity(12, 'kg'), '12 kg')
+  assert.equal(formatQuantity(12, ''), formatNumber(12))
+})
+
+test('clampPercent bounds numeric values', () => {
+  assert.equal(clampPercent(-10), 0)
+  assert.equal(clampPercent(45), 45)
+  assert.equal(clampPercent(150), 100)
+  assert.equal(clampPercent('not-a-number'), 0)
+})
+
+test('nextId increments the largest numeric suffix', () => {
+  assert.equal(nextId([{ id: 'C-002' }, { id: 'C-009' }], 'C'), 'C-010')
+  assert.equal(nextId([], 'P', 4), 'P-0001')
+  assert.equal(nextId(null, 'X'), 'X-001')
+})
+
+test('formatCoords uses hemispheres and handles missing coordinates', () => {
+  assert.equal(formatCoords(null, 10), '—')
+  assert.equal(formatCoords(-70.7667, 11.7333), '70.767°S, 11.733°E')
+  assert.equal(formatCoords(10, -20), '10.000°N, 20.000°W')
+})
+
+test('timeAgo handles missing and invalid timestamps', () => {
+  assert.equal(timeAgo(null), '—')
+  assert.equal(timeAgo('invalid'), '—')
+  assert.equal(timeAgo(new Date(Date.now() + 60_000).toISOString()), 'just now')
+})
