@@ -64,3 +64,8 @@ test('statusTone uses muted for an empty status map', () => {
 test('stockStatus returns available when quantity is above minimum', () => {
   assert.equal(stockStatus({ quantity: 6, minimum_quantity: 5 }), 'AVAILABLE')
 })
+
+
+test('stockStatus accepts numeric database values', () => {
+  assert.equal(stockStatus({ quantity: '3', minimum_quantity: '5' }), 'LOW_STOCK')
+})
