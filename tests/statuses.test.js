@@ -59,3 +59,8 @@ test('statusLabel returns a dash for nullish keys', () => {
 test('statusTone uses muted for an empty status map', () => {
   assert.equal(statusTone({}, 'ANY'), 'muted')
 })
+
+
+test('stockStatus returns available when quantity is above minimum', () => {
+  assert.equal(stockStatus({ quantity: 6, minimum_quantity: 5 }), 'AVAILABLE')
+})
