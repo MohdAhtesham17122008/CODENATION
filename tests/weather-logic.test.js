@@ -52,3 +52,8 @@ test('assessConditions grounds a site at the wind chill limit', () => {
 test('assessConditions marks the hazardous wind chill boundary', () => {
   assert.equal(assessConditions({ windGusts: 0, windChill: OPS_LIMITS.HAZARDOUS.windChill }).key, 'HAZARDOUS')
 })
+
+
+test('describeWeatherCode recognizes snow grains', () => {
+  assert.equal(describeWeatherCode(77), 'Snow grains')
+})
