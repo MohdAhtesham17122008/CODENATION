@@ -98,3 +98,18 @@ test('formatCoords treats the equator and prime meridian as north and east', () 
 test('timeAgo labels future timestamps as just now', () => {
   assert.equal(timeAgo(new Date(Date.now() + 3_600_000).toISOString()), 'just now')
 })
+
+
+test('formatCoords accepts numeric strings and rejects invalid ranges', () => {
+  assert.equal(formatCoords('-12.5', '45.25', 2), '12.50°S, 45.25°E')
+  assert.equal(formatCoords('north', 10), '—')
+  assert.equal(formatCoords(91, 10), '—')
+  assert.equal(formatCoords(10, 181), '—')
+})
+
+test('formatUtcClock safely handles invalid date inputs', async () => {
+  const { formatUtcClock } = await import('../src/lib/format.js')
+  assert.equal(formatUtcClock('not-a-date'), '—')
+  assert.equal(formatUtcClock(new Date('invalid')), '—')
+  assert.match(formatUtcClock(new Date('2026-01-01T12:34:56Z')), /12:34:56 UTC/)
+})
