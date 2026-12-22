@@ -89,3 +89,8 @@ test('isLowStock returns false above the threshold', () => {
 test('optionsFrom creates one option per configured status', () => {
   assert.equal(optionsFrom(CARGO_STATUS).length, Object.keys(CARGO_STATUS).length)
 })
+
+
+test('statusColour maps available stock to the success tone', () => {
+  assert.equal(statusColour(STOCK_STATUS, 'AVAILABLE'), '#4fc98a')
+})
