@@ -30,3 +30,10 @@ test('missing readings and low-visibility weather are not reported as clear', ()
   assert.equal(WEATHER_SOURCE.LIVE, 'LIVE')
   assert.equal(WEATHER_SOURCE.FALLBACK, 'FALLBACK')
 })
+
+
+test('windDirection maps representative compass sectors', () => {
+  assert.equal(windDirection(45), 'NE')
+  assert.equal(windDirection(180), 'S')
+  assert.equal(windDirection(270), 'W')
+})
