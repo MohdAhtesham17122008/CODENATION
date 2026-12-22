@@ -62,3 +62,8 @@ test('formatQuantity keeps a real zero visible', () => {
 test('formatQuantity accepts numeric strings', () => {
   assert.equal(formatQuantity('25', 'boxes'), '25 boxes')
 })
+
+
+test('clampPercent accepts numeric strings', () => {
+  assert.equal(clampPercent('72'), 72)
+})
